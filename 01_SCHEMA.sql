@@ -20,7 +20,6 @@ CREATE TABLE livros (
     id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
     titulo VARCHAR(100) NOT NULL,
     isbn CHAR(13) NOT NULL UNIQUE CHECK (CHAR_LENGTH(isbn) = 13),
-    autor_id INT UNSIGNED NOT NULL,
     categoria_id INT UNSIGNED NOT NULL,
     ano YEAR,
     numero_paginas INT UNSIGNED CHECK (numero_paginas > 0),
@@ -28,10 +27,15 @@ CREATE TABLE livros (
     quantidade_estoque INT UNSIGNED NOT NULL DEFAULT 1,
     status ENUM('disponivel', 'manutencao', 'descontinuado') NOT NULL DEFAULT 'disponivel',
     atualizado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    FOREIGN KEY (autor_id) REFERENCES autores(id) ON DELETE RESTRICT,
     FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON DELETE RESTRICT
 ) ENGINE=InnoDB;
-
+CREATE TABLE autores_livros(
+    autor_id INT UNSIGNED NOT NULL,
+    FOREIGN KEY (autor_id) REFERENCES autores(id) ON DELETE RESTRICT,
+    livro_id INT UNSIGNED NOT NULL,
+    FOREIGN KEY (livro_id) REFERENCES livros(id) ON DELETE RESTRICT,
+    PRIMARY KEY(autor_id,livro_id)
+) ENGINE=InnoDB;
 CREATE TABLE membros (
     id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
     documento VARCHAR(20) NOT NULL UNIQUE,
