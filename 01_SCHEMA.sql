@@ -36,6 +36,13 @@ CREATE TABLE autores_livros(
     FOREIGN KEY (livro_id) REFERENCES livros(id) ON DELETE RESTRICT,
     PRIMARY KEY(autor_id,livro_id)
 ) ENGINE=InnoDB;
+CREATE TABLE categorias_livros(
+    categoria_id INT UNSIGNED NOT NULL,
+    livro_id INT UNSIGNED NOT NULL,
+    FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON DELETE CASCADE,
+    FOREIGN KEY (livro_id) REFERENCES livros(id) ON DELETE CASCADE,
+    PRIMARY KEY (categoria_id, livro_id)
+) ENGINE = InnoDB;
 CREATE TABLE membros (
     id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
     documento VARCHAR(20) NOT NULL UNIQUE,
