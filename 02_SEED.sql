@@ -1,5 +1,6 @@
 -- rode logo após rodar 01_SCHEMA.sql em um banco vazio
 USE biblioteca;
+START TRANSACTION;
 -- sembrando categorías
 INSERT INTO categorias (nome, descricao) VALUES ('Ficção científica', NULL),
 ('Classicos', 'Livros considerados atemporais'),
@@ -71,3 +72,4 @@ INSERT INTO reservas(livro_id, membro_id, data_hora_reserva,situacao) VALUES
   (3,1, DEFAULT, DEFAULT),
   (4,2, '2026-12-26 14:34:00', 'cancelada'),
   (4,1, DEFAULT, 'atendida');
+COMMIT;
